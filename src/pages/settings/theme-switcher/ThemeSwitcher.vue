@@ -1,46 +1,36 @@
 <template>
-  <select v-model="theme" class="theme-select">
-    <option v-for="option in options" :key="option.value" :value="option.value">
-      {{ option.label }}
-    </option>
-  </select>
+  <VaSwitch v-model="isDark" color="#5123a1" off-color="#ffd300" style="--va-switch-checker-background-color: #252723">
+    <template #innerLabel>
+      <div class="va-text-center">
+        <VaIcon :name="isDark ? 'dark_mode' : 'light_mode'" />
+      </div>
+    </template>
+  </VaSwitch>
 </template>
 
-<script lang="ts" setup>
-import { computed, onMounted, watch } from 'vue'
-import { useI18n } from 'vue-i18n'
+<script setup lang="ts">
+import { ref, onMounted, watch } from 'vue'
 import { useColors } from 'vuestic-ui'
 
-const { applyPreset, currentPresetName } = useColors()
-const { t } = useI18n()
+const { applyPreset } = useColors()
 
-// Initialize theme from localStorage or fallback to 'light'
+// Get theme from localStorage or default to light
 const savedTheme = localStorage.getItem('app-theme') || 'light'
 
-// Apply saved theme on app start
+// Reactive boolean for switch
+const isDark = ref(savedTheme === 'dark')
+
+// Apply saved theme on mount
 onMounted(() => {
-  applyPreset(savedTheme)
+  applyPreset(isDark.value ? 'dark' : 'light')
 })
 
-// Computed theme binding
-const theme = computed({
-  get() {
-    return currentPresetName.value
-  },
-  set(value) {
-    applyPreset(value)
-  },
+// Watch the switch and change the theme dynamically
+watch(isDark, (newVal) => {
+  const theme = newVal ? 'dark' : 'light'
+  applyPreset(theme)
+  localStorage.setItem('app-theme', theme)
 })
-
-// Watch theme changes and persist them
-watch(theme, (newTheme) => {
-  localStorage.setItem('app-theme', newTheme)
-})
-
-const options = [
-  { label: t('buttonSelect.dark'), value: 'dark' },
-  { label: t('buttonSelect.light'), value: 'light' },
-]
 </script>
 
 <style scoped>

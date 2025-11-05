@@ -1,7 +1,6 @@
 <template>
   <component :is="chartComponent" :chart-data="data" :data="data" :options="chartOptions" class="va-chart" />
 </template>
-
 <script lang="ts" setup generic="T extends 'line' | 'bar' | 'bubble' | 'doughnut' | 'pie'">
 import { computed } from 'vue'
 import type { ChartOptions, ChartData, ChartComponent } from 'chart.js'

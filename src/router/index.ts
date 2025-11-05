@@ -63,6 +63,11 @@ const routes: Array<RouteRecordRaw> = [
             meta: {requiresAuth: true },
             component: () => import('../pages/crm/manage/order.vue'),
           },
+          {
+            path: 'tasks_list',
+            meta: {requiresAuth: true },
+            component: () => import('../pages/crm/Tasks.vue'),
+          },
            {
             name: 'activity',
             path: 'activity_pg',
@@ -89,14 +94,14 @@ const routes: Array<RouteRecordRaw> = [
             component: () => import('../pages/crm/setting/city.vue'),
           },
           {
-            name: 'products',
-            path: 'products_pg',
+            name: 'forms',
+            path: 'forms_pg',
             meta: {requiresAuth: true },
-            component: () => import('../pages/crm/setting/product.vue'),
+            component: () => import('../pages/crm/setting/taskform.vue'),
           },
           {
             name: 'activity_type',
-            path: 'activity_typepg',
+            path: 'activity_pg',
             meta: {requiresAuth: true },
             component: () => import('../pages/crm/setting/activity_type.vue'),
           }

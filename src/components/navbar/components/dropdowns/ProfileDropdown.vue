@@ -11,8 +11,7 @@
       </template>
       <VaDropdownContent
         class="profile-dropdown__content md:w-60 px-0 py-4 w-full"
-        :style="{ '--hover-color': hoverColor }"
-      >
+        :style="{ '--hover-color': hoverColor }" >
         <VaList v-for="group in options" :key="group.name">
           <header v-if="group.name" class="uppercase text-[var(--va-secondary)] opacity-80 font-bold text-xs px-4">
             {{ t(`user.${group.name}`) }}
@@ -21,9 +20,7 @@
             v-for="item in group.list"
             :key="item.name"
             class="menu-item px-4 text-base cursor-pointer h-8"
-            :to="item.name !== 'logout' ? { name: item.to }: undefined"
             v-bind="resolveLinkAttribute(item)"
-            @click="item.name === 'logout' ? logout() : null"
           >
             <VaIcon :name="item.icon" class="pr-1" color="secondary" />
             {{ t(`user.${item.name}`) }}
@@ -42,7 +39,6 @@ import { useColors } from 'vuestic-ui'
 import { useRouter } from 'vue-router'
 import api from '../../../../router/axios'
 import { useToast } from 'vuestic-ui'
-
 const { colors, setHSLAColor } = useColors()
 const hoverColor = computed(() => setHSLAColor(colors.focus, { a: 0.1 }))
 
@@ -83,20 +79,9 @@ withDefaults(
             name: 'settings',
             to: 'settings',
             icon: 'mso-settings',
-          },
+          }
         ],
-      },
-      {
-        name: '',
-        separator: false,
-        list: [
-          {
-            name: 'logout',
-            to: '',
-            icon: 'mso-logout',
-          },
-        ],
-      },
+      }
     ],
   },
 )
@@ -104,27 +89,18 @@ withDefaults(
 const isShown = ref(false)
 
 const resolveLinkAttribute = (item: ProfileListItem) => {
-  if (item.name === 'logout') {
-    return {}; // Don't return 'to' or 'href' for logout
-  }
-
   if (item.to) {
     return { to: { name: item.to } };
   }
-
-  if (item.href) {
-    return { href: item.href, target: '_blank' };
-  }
-
   return {};
 }
 
 const logout = async () => {
   try {
-    await api.post('/logout')
-    localStorage.removeItem('token')
-    toast.init({ message: 'Logged out successfully', color: 'success' })
-    router.push({ name: 'login' })
+    // await api.post('/logout')
+    // localStorage.removeItem('token')
+    // toast.init({ message: 'Logged out successfully', color: 'success' })
+    // router.push({ name: 'login' })
   } catch (error: any) {
     console.error('Logout failed:', error)
     localStorage.removeItem('token')

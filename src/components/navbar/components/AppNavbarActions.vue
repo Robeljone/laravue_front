@@ -1,18 +1,38 @@
 <template>
   <div class="app-navbar-actions">
     <ThemeSwitcher />
-    <LogoutButton />
+    <VaButton color="danger" size="small" round class="power-btn mx-3" @click="callApi">
+      <VaIcon name="power_settings_new" size="20px" />
+    </VaButton>
   </div>
 </template>
-
 <script lang="ts" setup>
-import ThemeSwitcher from '../../../pages/settings/theme-switcher/ThemeSwitcher.vue'
-
+import axios from 'axios';
+import { useToast } from 'vuestic-ui'
+import ThemeSwitcher from '../../../pages/settings/theme-switcher/ThemeSwitcher.vue';
+import { useRouter } from 'vue-router'
 defineProps({
   isMobile: { type: Boolean, default: false },
 })
+const { push } = useRouter()
+const { init } = useToast()
+const token = localStorage.getItem('token');
+const callApi = async () => {
+  try {
+    await axios.post('http://127.0.0.1:8000/api/logout', {}, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      }
+    });
+    init({ message: "You've successfully logged out", color: 'success' })
+    push({ name: 'login' })
+    localStorage.removeItem('token')
+  }
+  catch (e) {
+    console.log(e)
+  }
+}
 </script>
-
 <style lang="scss">
 .app-navbar-actions {
   display: flex;
@@ -54,5 +74,15 @@ defineProps({
   .fa-github {
     color: var(--va-on-background-primary);
   }
+}
+.power-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Optional extra space if you want more */
+  margin: 0 8px; /* left-right space */
 }
 </style>

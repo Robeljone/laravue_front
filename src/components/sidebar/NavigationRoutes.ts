@@ -20,7 +20,7 @@ export default {
     },
         {
       name: 'Management',
-      displayName: 'Management',
+      displayName: 'CRM',
       meta: {
         icon: 'bar_chart',
       },
@@ -29,14 +29,6 @@ export default {
           name: 'customer',
           displayName: 'Customer',
         },
-        {
-          name: 'order',
-          displayName: 'Order',
-        },
-        {
-          name: 'activity',
-          displayName: 'Activity',
-        }
       ],
     },
     {
@@ -47,20 +39,16 @@ export default {
       },
       children: [
         {
-          name: 'employee',
-          displayName: 'Employee',
+          name: 'activity_type',
+          displayName: 'Tasks',
+        },
+        {
+          name: 'forms',
+          displayName: 'Forms',
         },
         {
           name: 'location_city',
           displayName: 'City',
-        },
-        {
-          name: 'products',
-          displayName: 'Products',
-        }
-        ,{
-          name: 'activity_type',
-          displayName: 'Activity Type',
         }
       ],
     },

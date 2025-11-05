@@ -21,7 +21,7 @@ if (import.meta.env.VITE_APP_GTM_ENABLED) {
   app.use(
     createGtm({
       id: import.meta.env.VITE_APP_GTM_KEY,
-      debug: false,
+      debug: true,
       vueRouter: router,
     }),
   )
