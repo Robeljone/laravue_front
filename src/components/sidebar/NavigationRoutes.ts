@@ -11,13 +11,6 @@ export default {
     displayName: 'navigationRoutes.home',
   },
   routes: [
-    {
-      name: 'dashboard',
-      displayName: 'menu.dashboard',
-      meta: {
-        icon: 'dashboard',
-      },
-    },
         {
       name: 'Management',
       displayName: 'CRM',
@@ -25,9 +18,17 @@ export default {
         icon: 'bar_chart',
       },
       children: [
+                {
+          name: 'leads',
+          displayName: 'Leads'
+        },
         {
           name: 'customer',
           displayName: 'Customer',
+        },
+        {
+          name: 'report',
+          displayName: 'Report',
         },
       ],
     },

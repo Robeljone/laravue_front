@@ -11,16 +11,14 @@ const formData = useForm('myForm')
 const itemsPerPage = 10;
 const currentPage = ref(1)
 const questions = ref(0)
-const questionList = ref([]);
 
 const tableLoad = ref<boolean>(true)
 const { formatDateTime } = useDateTime()
-interface Product {
+interface TaskForms {
   id: number,
-  Name: string,
-  Description: string,
-  Price: number,
-  Status: number,
+  name: string,
+  task_id: string,
+  status: number,
   created_at: string
 }
 interface Tasks {
@@ -31,9 +29,8 @@ const doShowEditModal = ref(false)
 const doShowDeleteModal = ref(false)
 
 const columns = defineVaDataTableColumns([
-  { label: 'Name', key: 'Name', sortable: true },
-  { label: 'Description', key: 'Description', sortable: true },
-  { label: 'Price', key: 'Price', sortable: true },
+  { label: 'Task', key: 'task_id', sortable: true },
+  { label: 'Form Name', key: 'name', sortable: true },
   { label: 'Status', key: 'Status', sortable: true },
   { label: 'Created_at', key: 'created_at', sortable: true },
   { label: 'Action', key: 'actions' },
@@ -48,28 +45,28 @@ watch(questions, (newVal) => {
 })
 
 const { init } = useToast()
-const product_da = ref<Product[]>([])
+const product_da = ref<TaskForms[]>([])
 const task_da = ref<Tasks[]>([])
 
 const fetchData = async () => {
   try {
     tableLoad.value = true
     const res = await api.get('getForms')
+
     product_da.value = res.data.forms.map((da: any) => ({
       id: da.id,
-      Name: da.Name,
-      Description: da.Description,
-      Price: da.Price,
-      Status: da.Status,
+      name: da.name,
+      task_id: da.Name,
+      Status: '',
       created_at: formatDateTime(da.created_at),
       actions: '',
-      status: da.Status
+      status: da.status
     }))
+
     task_da.value = res.data.tasks.map((da: any) => ({
       id: da.id,
       Name: da.Name,
     }))
-    console.log(task_da)
   } catch (error) {
     console.log(error)
   }
@@ -92,11 +89,13 @@ function editItem(row: any) {
 function deleteItem(row: any) {
   doShowDeleteModal.value = true
 }
+
 const form = ref({
   taskid: '',
   frname: '',
   question: [],
 })
+
 const uform = ref({
   pname: '',
   desc: '',
@@ -118,8 +117,6 @@ const save_city = async () => {
     }
   });
 }
-
-
 
 </script>
 <template>

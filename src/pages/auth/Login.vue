@@ -51,8 +51,8 @@ const formData = reactive({
 
 
 const submit = async () => {
-  const isValid = validate()
-  if(!isValid) return
+ const isValid = validate()
+ if(!isValid) return
  try {
     // Send login request to Laravel API
     const response = await axios.post('http://127.0.0.1:8000/api/login', {
@@ -64,7 +64,7 @@ const submit = async () => {
     localStorage.setItem('token', token)
     localStorage.setItem('user_id', response.data.user_id[0]['id'])
     init({ message: "You've successfully logged in", color: 'success' })
-    push({ name: 'dashboard' })
+    push({ name: 'leads' })
   } catch (error: any) {
     init({
       message: error.response?.data?.message || 'Login failed. Please check your credentials.',

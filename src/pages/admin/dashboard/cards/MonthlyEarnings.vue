@@ -2,7 +2,7 @@
   <VaCard>
     <VaCardContent>
       <section>
-        <div class="text-xl font-bold mb-2">Total Customer: 2000</div>
+        <div class="text-xl font-bold mb-2">Total Customer: {{ props.total }}</div>
         <p class="text-xs text-success">
           <VaIcon name="arrow_upward" />
           25.36%
@@ -56,4 +56,7 @@ const options: ChartOptions<'line'> = {
     },
   },
 }
+const props = defineProps({
+  total: { type: Number, default: 0 },
+})
 </script>

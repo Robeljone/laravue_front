@@ -1,17 +1,20 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, computed } from 'vue';
 import api from '../../../router/axios';
 import { defineVaDataTableColumns } from 'vuestic-ui'
 import DataTable from '../../../components/tables/DataTable.vue';
-import { useForm, useToast } from 'vuestic-ui';
+import { useForm, useToast, useColors } from 'vuestic-ui';
 import { useDateTime } from '../../../services/useDateTime';
 import MonthlyEarnings from '../../admin/dashboard/cards/MonthlyEarnings.vue';
-import YearlyBreakup from '../../admin/dashboard/cards/YearlyBreakup.vue';
 import DataSection from '../../admin/dashboard/DataSection.vue';
+import DataSectionItem from '../../admin/dashboard/DataSectionItem.vue';
+import { useRouter } from 'vue-router';
 const formData = useForm('myForm')
 const tableLoad = ref<boolean>(true)
+const total_customer = ref(0)
 const itemsPerPage = 10;
 const currentPage = ref(1)
+const router = useRouter();
 const { formatDateTime } = useDateTime()
 interface Customers {
   id: number,
@@ -27,6 +30,7 @@ interface Customers {
 const doShowEditModal = ref(false)
 const doShowAddModal = ref(false)
 const showDeleteModal = ref(false)
+
 const columns = defineVaDataTableColumns([
   { label: 'Name', key: 'Name', sortable: true },
   { label: 'Email', key: 'Email', sortable: true },
@@ -35,6 +39,7 @@ const columns = defineVaDataTableColumns([
   { label: 'Specific Area', key: 'Specific_area', sortable: true },
   { label: 'Status', key: 'Status', sortable: true },
   { label: 'Created_at', key: 'created_at', sortable: true },
+  { label: 'Tasks', key: 'Tasks' },
   { label: 'Action', key: 'actions' },
 ])
 
@@ -46,6 +51,7 @@ const fecthCustomer = async () => {
   try {
     tableLoad.value = true
     const res = await api.get('getCustomer')
+    total_customer.value = res.data.data.length;
     roles.value = res.data.data.map((da: any) => ({
       id: da.id,
       Name: da.Name,
@@ -55,6 +61,7 @@ const fecthCustomer = async () => {
       Specific_area: da.Specific_area,
       Status: '',
       created_at: formatDateTime(da.created_at),
+      Tasks: '',
       actions: '',
       city_id: da.city_name.id,
       status: da.Status
@@ -83,7 +90,6 @@ const save_customer = async () => {
     }
   });
 }
-
 const update_customer = async () => {
   const respo = await api.post('updateCustomer', modalData.value).then((res) => {
     if (res.status === 200) {
@@ -156,16 +162,76 @@ function deleteItem(row: any) {
 function add_modal() {
   doShowAddModal.value = true
 }
+
+function task_lists(row: any) {
+  router.push({ name: 'task_detail', params: { id: row.itemKey.id } });
+}
+
 onMounted(fecthCustomer)
+interface DashboardMetric {
+  id: string
+  title: string
+  value: string
+  icon: string
+  changeText: string
+  changeDirection: 'up' | 'down'
+  iconBackground: string
+  iconColor: string
+}
+
+const { getColor } = useColors()
+
+const dashboardMetrics = computed<DashboardMetric[]>(() => [
+  {
+    id: 'openInvoices',
+    title: 'Open invoices',
+    value: '$35,548',
+    icon: 'mso-attach_money',
+    changeText: '$1, 450',
+    changeDirection: 'down',
+    iconBackground: getColor('success'),
+    iconColor: getColor('on-success'),
+  }
+])
 </script>
 <template>
   <h1 class="page-title">Customer</h1>
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+    <DataSectionItem v-for="metric in dashboardMetrics" :key="metric.id" :title="metric.title" :value="metric.value"
+      :change-text="metric.changeText" :up="metric.changeDirection === 'up'" :icon-background="metric.iconBackground"
+      :icon-color="metric.iconColor">
+      <template #icon>
+        <VaIcon :name="metric.icon" size="large" />
+      </template>
+    </DataSectionItem>
+    <DataSectionItem v-for="metric in dashboardMetrics" :key="metric.id" :title="metric.title" :value="metric.value"
+      :change-text="metric.changeText" :up="metric.changeDirection === 'up'" :icon-background="metric.iconBackground"
+      :icon-color="metric.iconColor">
+      <template #icon>
+        <VaIcon :name="metric.icon" size="large" />
+      </template>
+    </DataSectionItem>
+    <DataSectionItem v-for="metric in dashboardMetrics" :key="metric.id" :title="metric.title" :value="metric.value"
+      :change-text="metric.changeText" :up="metric.changeDirection === 'up'" :icon-background="metric.iconBackground"
+      :icon-color="metric.iconColor">
+      <template #icon>
+        <VaIcon :name="metric.icon" size="large" />
+      </template>
+    </DataSectionItem>
+    <DataSectionItem v-for="metric in dashboardMetrics" :key="metric.id" :title="metric.title" :value="metric.value"
+      :change-text="metric.changeText" :up="metric.changeDirection === 'up'" :icon-background="metric.iconBackground"
+      :icon-color="metric.iconColor">
+      <template #icon>
+        <VaIcon :name="metric.icon" size="large" />
+      </template>
+    </DataSectionItem>
+  </div>
+  <br></br>
   <VaCard>
     <VaCardContent>
       <section class="flex flex-col gap-4">
-      <DataSection />
-      <br></br>
-      <MonthlyEarnings />
+        <br></br>
+        <MonthlyEarnings :total="total_customer" />
       </section>
     </VaCardContent>
   </VaCard>
@@ -175,8 +241,9 @@ onMounted(fecthCustomer)
       <div class="flex flex-col md:flex-row gap-2 mb-2 justify-between">
         <VaButton @click="add_modal">Add</VaButton>
       </div>
-      <DataTable :columns="columns" :items="roles" :loading="tableLoad" :on-edit="editItem" :on-delete="deleteItem"
-        :on-refresh="fecthCustomer" :items-per-page="itemsPerPage" v-model:currentPage="currentPage" />
+      <DataTable :columns="columns" :items="roles" :loading="tableLoad" :on-task="task_lists" :on-edit="editItem"
+        :on-delete="deleteItem" :on-refresh="fecthCustomer" :items-per-page="itemsPerPage"
+        v-model:currentPage="currentPage" />
     </VaCardContent>
   </VaCard>
   <VaModal v-model="doShowAddModal" size="large" blur mobile-fullscreen close-button hide-default-actions>

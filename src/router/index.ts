@@ -19,59 +19,78 @@ const routes: Array<RouteRecordRaw> = [
       {
         name: 'dashboard',
         path: 'dashboard',
-        meta: {requiresAuth: true },
+        meta: { requiresAuth: true },
         component: () => import('../pages/crm/dashboard.vue'),
       },
       {
         name: 'settings',
         path: 'settings',
-        meta: {requiresAuth: true },
+        meta: { requiresAuth: true },
         component: () => import('../pages/settings/Settings.vue'),
       },
       {
         name: 'preferences',
         path: 'preferences',
-        meta: {requiresAuth: true },
+        meta: { requiresAuth: true },
         component: () => import('../pages/preferences/Preferences.vue'),
       },
       {
         name: 'users',
         path: 'users',
-        meta: {requiresAuth: true },
+        meta: { requiresAuth: true },
         component: () => import('../pages/users/UsersPage.vue'),
       },
       {
         name: 'projects',
         path: 'projects',
-        meta: {requiresAuth: true },
+        meta: { requiresAuth: true },
         component: () => import('../pages/projects/ProjectsPage.vue'),
       },
-        {
+      {
         name: 'Management',
         path: '/manage',
         component: RouteViewComponent,
         children: [
           {
+            name: 'leads',
+            path: 'leads_pg',
+            meta: { requiresAuth: true },
+            component: () => import('../pages/crm/manage/leads.vue'),
+          },
+          {
             name: 'customer',
             path: 'customer_pg',
-            meta: {requiresAuth: true },
+            meta: { requiresAuth: true },
             component: () => import('../pages/crm/manage/customer.vue'),
           },
           {
-            name: 'order',
-            path: 'order_pg',
-            meta: {requiresAuth: true },
-            component: () => import('../pages/crm/manage/order.vue'),
+            name: 'report',
+            path: 'report',
+            meta: { requiresAuth: true },
+            component: () => import('../pages/crm/manage/report.vue'),
           },
           {
-            path: 'tasks_list',
-            meta: {requiresAuth: true },
+            name: 'task_detail',
+            path: 'tasks_list/:id',
+            meta: { requiresAuth: true },
             component: () => import('../pages/crm/Tasks.vue'),
           },
-           {
+          {
+            name: 'task_form',
+            path: 'task_form/:tsk_id',
+            meta: { requiresAuth: true },
+            component: () => import('../pages/crm/Form.vue'),
+          },
+          {
+            name: 'question_form',
+            path: 'question_form/:frmid',
+            meta: { requiresAuth: true },
+            component: () => import('../pages/crm/FormQuestion.vue'),
+          },
+          {
             name: 'activity',
             path: 'activity_pg',
-            meta: {requiresAuth: true },
+            meta: { requiresAuth: true },
             component: () => import('../pages/crm/manage/activity.vue'),
           },
         ],
@@ -84,27 +103,27 @@ const routes: Array<RouteRecordRaw> = [
           {
             name: 'employee',
             path: 'employee',
-            meta: {requiresAuth: true },
+            meta: { requiresAuth: true },
             component: () => import('../pages/crm/setting/employee.vue'),
           },
           {
             name: 'location_city',
             path: 'location_city',
-            meta: {requiresAuth: true },
+            meta: { requiresAuth: true },
             component: () => import('../pages/crm/setting/city.vue'),
           },
           {
             name: 'forms',
             path: 'forms_pg',
-            meta: {requiresAuth: true },
+            meta: { requiresAuth: true },
             component: () => import('../pages/crm/setting/taskform.vue'),
           },
           {
             name: 'activity_type',
             path: 'activity_pg',
-            meta: {requiresAuth: true },
+            meta: { requiresAuth: true },
             component: () => import('../pages/crm/setting/activity_type.vue'),
-          }
+          },
         ],
       },
       {
@@ -115,17 +134,17 @@ const routes: Array<RouteRecordRaw> = [
           {
             name: 'user_ro',
             path: 'roles_data',
-            meta: {requiresAuth: true },
+            meta: { requiresAuth: true },
             component: () => import('../pages/roles/roles.vue'),
           },
           {
             name: 'user_per',
             path: 'permissions',
-            meta: {requiresAuth: true },
+            meta: { requiresAuth: true },
             component: () => import('../pages/roles/permision.vue'),
           },
         ],
-      }
+      },
     ],
   },
   {

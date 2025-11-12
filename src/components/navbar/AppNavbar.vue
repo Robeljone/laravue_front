@@ -12,7 +12,7 @@
           />
         </Transition>
         <RouterLink to="/" aria-label="Visit home page">
-          <VuesticLogo />
+          <img src="../../../public/crm.png"  class="w-10 h-10 rounded-full object-cover" />
         </RouterLink>
       </div>
     </template>

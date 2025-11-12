@@ -19,6 +19,7 @@ const props = defineProps<{
   pagination: { type: PropType<Pagination>; required: true },
   onEdit: { type: Function },
   onDelete: { type: Function },
+  onTask: { type: Function },
   onRefresh?: { type: Function },
   itemsPerPage: { type: Number, default: 10 },
   currentPage: { type: Number, default: 1 },
@@ -91,6 +92,9 @@ const getStatusText = (status: any) => {
       :filter-method="customFilteringFn" :loading="loading" striped>
       <template #cell(Status)="{ row }">
         <VaBadge :text="getStatusText(row.itemKey.status)" :color="getStatusColor(row.itemKey.status)"/>
+      </template>
+      <template #cell(Tasks)="{ row }">
+        <VaButton preset="plain" color="success" icon="add" @click="onTask(row)" />
       </template>
       <template #cell(actions)="{ row }">
         <VaButton preset="plain" color="success" icon="edit" @click="onEdit(row)" />
